@@ -1,0 +1,11 @@
+{
+  "name": "plainmail-mcp",
+  "version": "1.0.0",
+  "description": "stdio MCP server for Plainmail: email on your own domains",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": { "plainmail-mcp": "index.mjs" },
+  "scripts": { "start": "node index.mjs", "test": "node --test" },
+  "engines": { "node": ">=20" }
+}
