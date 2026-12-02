@@ -9,6 +9,7 @@ Real mailboxes on your own domains, set up and handled from Claude. Ask "set up 
 - The Plainmail remote MCP server (`https://app.plainmail.dev/api/mcp/mcp`), signed in with OAuth. No API key to copy.
 - A `set-up-email` skill with the setup steps.
 - `server/`: a stdio MCP server you run yourself, for clients that can't use remote servers.
+- A `plainmail-cli` skill for local agents (Claude Code, OpenClaw, Codex) that drives the [`plainmail` npm CLI](https://www.npmjs.com/package/plainmail): short commands, fewer tokens than MCP calls.
 
 ## Install
 
