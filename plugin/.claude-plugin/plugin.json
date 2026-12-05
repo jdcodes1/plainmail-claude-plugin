@@ -17,5 +17,8 @@
     "domains",
     "mcp"
   ],
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://plainmail.dev/privacy",
+  "termsOfServiceUrl": "https://plainmail.dev/terms",
+  "supportUrl": "https://plainmail.dev/contact"
 }
