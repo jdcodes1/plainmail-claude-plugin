@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "plainmail",
-      "source": "./",
+      "source": "./plugin",
       "description": "Email on your own domains: add a domain, write its DNS records, create mailboxes, and read and send mail from Claude."
     }
   ]

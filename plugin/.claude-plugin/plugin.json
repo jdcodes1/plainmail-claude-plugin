@@ -1,6 +1,6 @@
 {
   "name": "plainmail",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Email on your own domains: add a domain, write its DNS records, create mailboxes, and read and send mail from Claude.",
   "author": {
     "name": "Plainmail",
@@ -16,10 +16,5 @@
     "dns",
     "domains",
     "mcp"
-  ],
-  "privacyPolicyUrl": "https://plainmail.dev/privacy",
-  "termsOfServiceUrl": "https://plainmail.dev/terms",
-  "supportUrl": "https://plainmail.dev/contact",
-  "documentationUrl": "https://plainmail.dev/docs",
-  "icon": ".claude-plugin/icon.svg"
+  ]
 }
