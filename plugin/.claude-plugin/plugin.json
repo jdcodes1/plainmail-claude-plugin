@@ -16,5 +16,6 @@
     "dns",
     "domains",
     "mcp"
-  ]
+  ],
+  "icon": ".claude-plugin/icon.png"
 }
