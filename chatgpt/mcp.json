@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "plainmail": {
+      "type": "streamable-http",
+      "url": "https://app.plainmail.dev/api/mcp/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": { "mode": "dcr" },
+            "defaultScopes": ["mail:read", "mail:send", "manage", "offline_access"]
+          }
+        }
+      }
+    }
+  }
+}

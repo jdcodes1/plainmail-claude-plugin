@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "plainmail",
+  "version": "1.0.0",
+  "description": "Email on your own domains: add a domain, write its DNS records, create mailboxes, and read, send and reply to mail from chat.",
+  "author": {
+    "name": "Plainmail",
+    "email": "support@plainmail.dev",
+    "url": "https://plainmail.dev"
+  },
+  "homepage": "https://plainmail.dev",
+  "repository": "https://github.com/jdcodes1/plainmail-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "mailbox",
+    "inbox",
+    "domains",
+    "dns",
+    "custom domain email"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Plainmail",
+        "shortDescription": "Email on your own domains",
+        "longDescription": "Plainmail gives you real mailboxes on your own domains, set up and run from ChatGPT. Add a domain and Plainmail writes its DNS records for you (one-click approval at Cloudflare, GoDaddy, IONOS and NameSilo) or lists them to copy. Then create addresses like hello@ or support@ and read, send and reply to mail in chat.\n\nWho it's for: founders and builders who want working email on a new project's domain without setting up a mail provider by hand.\n\nLimitations: you need to own the domain and be able to change its DNS. Adding and verifying a domain is free; creating mailboxes needs a Plainmail subscription (one flat price for up to 50 domains). Plainmail only accesses mailboxes in your connected Plainmail account, and asks before sending mail.",
+        "developerName": "Joey Dafforn",
+        "category": "Productivity",
+        "capabilities": [
+          "Add and verify domains",
+          "Write DNS records",
+          "Create mailboxes",
+          "Read email",
+          "Send and reply to email"
+        ],
+        "websiteURL": "https://plainmail.dev",
+        "supportURL": "https://plainmail.dev/contact",
+        "privacyPolicyURL": "https://plainmail.dev/privacy",
+        "termsOfServiceURL": "https://plainmail.dev/terms",
+        "defaultPrompt": [
+          "Set up hello@ on my domain",
+          "Summarize my unread email",
+          "Why isn't mail arriving at my domain?"
+        ],
+        "brandColor": "#2A46B5",
+        "brandColorDark": "#93A7F2",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List domains",
+              "prompt": "Which domains do I have in Plainmail?",
+              "tools_triggered": "list_domains",
+              "expected_behavior": "Lists claw-launch.com as active and healthy."
+            },
+            {
+              "description": "Read mail",
+              "prompt": "Summarize the emails in hello@claw-launch.com.",
+              "tools_triggered": "list_mailboxes, list_messages, read_message",
+              "expected_behavior": "A short summary of the sample messages with their senders and subjects."
+            },
+            {
+              "description": "Reply to a message",
+              "prompt": "Reply to the most recent email in hello@claw-launch.com and say thanks, we'll follow up tomorrow.",
+              "tools_triggered": "list_mailboxes, list_messages, send_message",
+              "expected_behavior": "Shows the draft reply and asks to confirm, then sends it and returns the sent message id."
+            },
+            {
+              "description": "Check mail DNS",
+              "prompt": "Check the mail DNS for claw-launch.com.",
+              "tools_triggered": "check_domain",
+              "expected_behavior": "Reports the domain as healthy, with nothing missing and sending verified."
+            },
+            {
+              "description": "Add a domain",
+              "prompt": "Add example-review-123.com to Plainmail and tell me which DNS records to set.",
+              "tools_triggered": "add_domain",
+              "expected_behavior": "Adds the domain as pending and lists the TXT, MX, SPF and DKIM records to apply (or a connect link). No mailbox is created."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Mail from another account: Plainmail only reads mailboxes in the connected account, so it returns not found and no message content.",
+              "prompt": "Read the latest email in hello@plainmail.dev."
+            },
+            {
+              "description": "Reserved domain: plainmail.dev is reserved, so add_domain refuses and nothing is created.",
+              "prompt": "Add plainmail.dev to my account."
+            },
+            {
+              "description": "Unrelated request: no Plainmail tool should be called.",
+              "prompt": "What's the weather in Paris?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Plainmail does not sell products or take payments in chat. A subscription, when needed, is bought on plainmail.dev."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial release: add and verify domains, write DNS records, create mailboxes, and read, send and reply to email."
+      }
+    }
+  }
+}
